@@ -21,7 +21,7 @@ import os.path
 
 import bpy
 
-from ..icon_gen import get_icon_enum, get_severity_enum
+from .. import icon_gen
 
 log = logging.getLogger(__name__)
 
@@ -43,9 +43,9 @@ class LintRule(bpy.types.PropertyGroup):
     """If rule is enabled by default."""
     description: bpy.props.StringProperty(name='Description', default='')
     """Describes the issue based on its rule."""
-    severity_icon: bpy.props.EnumProperty(name='Severity', default='INFO', items=get_severity_enum())
+    severity_icon: bpy.props.EnumProperty(name='Severity', default='INFO', items=icon_gen.get_severity_enum())
     """Name of Blender icon to represent severity."""
-    category_icon: bpy.props.EnumProperty(name='Category', default='SCENE_DATA', items=get_icon_enum())
+    category_icon: bpy.props.EnumProperty(name='Category', default='SCENE_DATA', items=icon_gen.get_icon_enum())
     """Name of Blender icon to represent the category of the issue's rule (meshes, animation, etc.)."""
 
     iterable_expr: bpy.props.StringProperty(name='Data iteration type',

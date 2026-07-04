@@ -6,7 +6,7 @@ import sys
 
 import bpy
 
-from ..offline import offline_blinter
+from .. import offline
 
 START_BLINT_PRINT = ('-' * 16) + 'BLint Running' + ('-' * 16)
 log = logging.getLogger(__name__)
@@ -31,7 +31,7 @@ class BT_OT_RunOnFiles(bpy.types.Operator):
     def validate(self, blender_path, blend_path):
         is_valid = True
         try:
-            offline_blinter.validate_args(blender_path, self.path)
+            offline.offline_blinter.validate_args(blender_path, self.path)
         except FileNotFoundError as e:
             is_valid = False
             self.report({'ERROR'}, str(e))
@@ -39,7 +39,7 @@ class BT_OT_RunOnFiles(bpy.types.Operator):
         blend_files = []
 
         if os.path.isdir(blend_path):
-            blend_files = offline_blinter.collect_blend_files(str(os.path.join(blend_path)))
+            blend_files = offline.offline_blinter.collect_blend_files(str(os.path.join(blend_path)))
             if len(blend_files) == 0:
                 self.report({'ERROR'}, 'No .blend files found in {}'.format(blend_path))
                 is_valid = False
@@ -89,7 +89,7 @@ class BT_OT_RunOnFiles(bpy.types.Operator):
 
     def analyze(self, window_manager, blender_path, blend_files):
         python_path = bpy.path.abspath(sys.executable)
-        offline_blinter_path = os.path.abspath(offline_blinter.__file__)
+        offline_blinter_path = os.path.abspath(offline.offline_blinter.__file__)
 
         for file in blend_files:
             args = [

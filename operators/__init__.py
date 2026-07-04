@@ -1,3 +1,5 @@
+_needs_reload = 'pref_access' in locals()
+
 import bpy
 
 from . import (
@@ -11,13 +13,20 @@ from . import (
     run_on_files
 )
 
-from .issue_fix import BT_OT_FixIssue, BT_OT_FixIssueAll, BT_OT_DebugFixIssue
-from .rule_reload import BT_OT_ReloadRules, BT_OT_SaveRules, BT_OT_SaveRulesAs
-from .select_icon import BT_OT_SelectIcon, BT_OT_IconSelection
-from .select_iterator import BT_OT_SelectIterator
-from .rule_create import BT_OT_CreateRule
-from .rule_delete import BT_OT_DeleteRule
-from .run_on_files import BT_OT_RunOnFiles
+
+if _needs_reload:
+    import importlib
+    for operator_module in (
+        issue_fix,
+        rule_reload,
+        select_icon,
+        select_iterator,
+        rule_context,
+        rule_create,
+        rule_delete,
+        run_on_files
+    ):
+        importlib.reload(operator_module)
 
 
 _registration_order = [

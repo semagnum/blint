@@ -15,8 +15,7 @@
 import logging
 import json
 
-from .pref_access import get_user_preferences
-from .save_load_util import import_lint_rules, get_config_filepath
+from . import pref_access, save_load_util
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +23,7 @@ log = logging.getLogger(__name__)
 def reload_issues(context):
     """Reload issues"""
     issues_collection = context.window_manager.lint_issues
-    rules = get_user_preferences(context).lint_rules
+    rules = pref_access.get_user_preferences(context).lint_rules
     issues_collection.clear()
     for r in rules:
         for issue in r.get_issues():
@@ -45,14 +44,14 @@ def reload_rules(context):
     :param context: Blender's context
     :raises FileNotFoundError: rule config file does not exist
     """
-    lint_collection = get_user_preferences(context).lint_rules
+    lint_collection = pref_access.get_user_preferences(context).lint_rules
 
     existing_rules = {rule.description: rule.enabled for rule in lint_collection.values()}
 
     lint_collection.clear()
 
-    config_filepath = get_config_filepath(context)
+    config_filepath = save_load_util.get_config_filepath(context)
 
     with open(config_filepath, 'r') as f:
         lint_rules = json.load(f)
-        import_lint_rules(lint_rules.get('rules', []), lint_collection, existing_rules)
+        save_load_util.import_lint_rules(lint_rules.get('rules', []), lint_collection, existing_rules)

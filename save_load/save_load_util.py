@@ -18,15 +18,14 @@ import os
 
 import bpy
 
-from .pref_access import get_user_preferences
-from .security import security_check
+from . import pref_access, security
 
 log = logging.getLogger(__name__)
 
 
 def get_config_filepath(context):
     """Gets the currently set rule config file."""
-    preferences = get_user_preferences(context)
+    preferences = pref_access.get_user_preferences(context)
     if preferences.config_type == 'INTERNAL':
         dir_path = os.path.dirname(os.path.realpath(__file__))
         config_filepath = os.path.join(dir_path, '../config.json')
@@ -54,7 +53,7 @@ def import_lint_rules(lint_rules: list[dict], rule_properties: bpy.props.Collect
         existing_rules = {}
     for rule in lint_rules:
         try:
-            map(security_check, rule.values())
+            map(security.security_check, rule.values())
         except ValueError as ve:
             error_message = 'Rule \"' + rule.get('description', 'Unknown rule') + '\": ' + str(ve)
             log.error(error_message)
@@ -85,7 +84,7 @@ def save_external_rules(context, filepath=None):
 
     :param context: Blender's context
     """
-    lint_collection = get_user_preferences(context).lint_rules
+    lint_collection = pref_access.get_user_preferences(context).lint_rules
 
     if filepath is None:
         filepath = get_config_filepath(context)

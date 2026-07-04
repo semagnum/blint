@@ -12,41 +12,22 @@
 #     You should have received a copy of the GNU General Public License
 #     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-if 'bpy' in locals():
-    import importlib
-    import os
-    import sys
-    import types
-
-    def reload_package(package):
-        assert (hasattr(package, '__package__'))
-        fn = package.__file__
-        fn_dir = os.path.dirname(fn) + os.sep
-        module_visit = {fn}
-        del fn
-
-        def reload_recursive_ex(module):
-            module_iter = (
-                module_child
-                for module_child in vars(module).values()
-                if isinstance(module_child, types.ModuleType)
-            )
-            for module_child in module_iter:
-                fn_child = getattr(module_child, '__file__', None)
-                if (fn_child is not None) and fn_child.startswith(fn_dir) and fn_child not in module_visit:
-                    # print('Reloading:', fn_child, 'from', module)
-                    module_visit.add(fn_child)
-                    reload_recursive_ex(module_child)
-
-            importlib.reload(module)
-
-        return reload_recursive_ex(package)
-
-    reload_package(sys.modules[__name__])
+_needs_reload = 'bpy' in locals()
 
 import bpy
 
-from . import save_load, model, operators, panels, preferences
+from . import save_load, icon_gen, model, offline, operators, panels, preferences
+
+if _needs_reload:
+    import importlib
+    importlib.reload(save_load)
+    importlib.reload(icon_gen)
+    importlib.reload(model)
+    importlib.reload(offline)
+    importlib.reload(operators)
+    importlib.reload(panels)
+    importlib.reload(preferences)
+
 
 bl_info = {
     'name': 'BLint',

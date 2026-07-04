@@ -1,6 +1,12 @@
+_needs_reload = 'bpy' in locals()
+
 import bpy
 
 from . import preferences
+
+if _needs_reload:
+    import importlib
+    importlib.reload(preferences)
 
 
 def register():

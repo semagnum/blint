@@ -20,7 +20,7 @@ Issues are instances of rule violations seen in the Blender file.
 
 import bpy
 
-from ..icon_gen import get_icon_enum, get_severity_enum, severity_icons
+from .. import icon_gen
 
 
 class LintIssue(bpy.types.PropertyGroup):
@@ -31,9 +31,9 @@ class LintIssue(bpy.types.PropertyGroup):
 
     description: bpy.props.StringProperty(name='Description', default='')
     """Describes the issue based on its rule."""
-    severity_icon: bpy.props.EnumProperty(name='Severity', default='INFO', items=get_severity_enum())
+    severity_icon: bpy.props.EnumProperty(name='Severity', default='INFO', items=icon_gen.get_severity_enum())
     """Name of Blender icon to represent severity."""
-    category_icon: bpy.props.EnumProperty(name='Category', default='SCENE_DATA', items=get_icon_enum())
+    category_icon: bpy.props.EnumProperty(name='Category', default='SCENE_DATA', items=icon_gen.get_icon_enum())
     """Name of Blender icon to represent the category of the issue's rule (meshes, animation, etc.)."""
     fix_expr: bpy.props.StringProperty(name='Fix', default='')
     """String representation of Python code that will fix the issue."""
@@ -58,6 +58,7 @@ def get_sort_value(issue: LintIssue) -> int:
     :param issue: LintIssue property
     """
     # if not in the list, put at the end
+    severity_icons = icon_gen.severity_icons
     if issue.severity_icon not in severity_icons:
         return len(severity_icons)
     return severity_icons.index(issue.severity_icon)

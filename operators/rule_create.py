@@ -15,7 +15,7 @@
 
 import bpy
 
-from ..save_load import get_user_preferences
+from .. import save_load
 
 
 class BT_OT_CreateRule(bpy.types.Operator):
@@ -28,7 +28,7 @@ class BT_OT_CreateRule(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
-        addon_preferences = get_user_preferences(context)
+        addon_preferences = save_load.get_user_preferences(context)
         lint_rules = addon_preferences.lint_rules
 
         lint_rules.add()

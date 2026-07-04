@@ -1,3 +1,5 @@
+_needs_reloading = 'bpy' in locals()
+
 import bpy
 
 from . import (
@@ -5,6 +7,15 @@ from . import (
     rules_list,
     issues_panel,
 )
+
+if _needs_reloading:
+    import importlib
+    for panel_module in (
+        issues_list,
+        rules_list,
+        issues_panel,
+    ):
+        importlib.reload(panel_module)
 
 _registration_order = [
     issues_list.BT_UL_Issues,

@@ -15,8 +15,7 @@
 
 import bpy
 
-from ..save_load import get_user_preferences
-from .. import icon_gen
+from .. import save_load, icon_gen
 
 ASSIGN_EXPR = "{} = {}"
 
@@ -88,7 +87,7 @@ class BT_OT_ContextRule(bpy.types.Operator):
         full_path: str = window_manager.clipboard
 
         # add and save rule
-        addon_preferences = get_user_preferences(context)
+        addon_preferences = save_load.get_user_preferences(context)
         lint_rules = addon_preferences.lint_rules
 
         new_rule = lint_rules.add()

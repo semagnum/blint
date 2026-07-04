@@ -17,7 +17,7 @@ import os
 
 import bpy
 
-from ..model.lint_rule import import_from_file
+from .. import model
 
 log = logging.getLogger(__name__)
 
@@ -28,7 +28,7 @@ def run_fix(issue):
         if not os.path.isfile(rule_file):
             raise FileNotFoundError(rule_file)
 
-        rule_module = import_from_file(rule_file)
+        rule_module = model.lint_rule.import_from_file(rule_file)
         if not hasattr(rule_module, 'fix_issues') or not callable(rule_module.fix_issues):
             raise AttributeError(obj=rule_module, name='fix_issues')
 

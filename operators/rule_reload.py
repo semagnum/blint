@@ -16,7 +16,7 @@
 import bpy
 import bpy_extras.io_utils
 
-from ..save_load import get_user_preferences, reload_rules, does_config_exist, save_external_rules
+from .. import save_load
 
 
 class BT_OT_ReloadRules(bpy.types.Operator):
@@ -28,14 +28,14 @@ class BT_OT_ReloadRules(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return does_config_exist(context)
+        return save_load.does_config_exist(context)
 
     def invoke(self, context, event):
         return context.window_manager.invoke_confirm(self, event)
 
     def execute(self, context):
         try:
-            reload_rules(context)
+            save_load.reload_rules(context)
             self.report({'INFO'}, 'Successfully reloaded rules from disk')
             return {'FINISHED'}
         except Exception as e:
@@ -52,7 +52,7 @@ class BT_OT_SaveRules(bpy.types.Operator):
 
     def execute(self, context):
         try:
-            save_external_rules(context)
+            save_load.save_external_rules(context)
             self.report({'INFO'}, 'Successfully saved rules to disk')
             return {'FINISHED'}
         except Exception as e:
@@ -73,8 +73,8 @@ class BT_OT_SaveRulesAs(bpy.types.Operator, bpy_extras.io_utils.ExportHelper):
 
     def execute(self, context):
         try:
-            preferences = get_user_preferences(context)
-            save_external_rules(context, filepath=self.filepath)
+            preferences = save_load.get_user_preferences(context)
+            save_load.save_external_rules(context, filepath=self.filepath)
             self.report({'INFO'}, 'Successfully saved rules to disk')
 
             # set as new default

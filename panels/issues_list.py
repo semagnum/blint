@@ -15,7 +15,7 @@
 
 import bpy
 
-from ..model import LintIssue, get_sort_value
+from .. import model
 
 
 class BT_UL_Issues(bpy.types.UIList):
@@ -34,7 +34,7 @@ class BT_UL_Issues(bpy.types.UIList):
     )
     """Toggle to only show issues categorized as errors."""
 
-    def draw_item(self, context, layout, data, issue: LintIssue, icon, active_data, active_propname,
+    def draw_item(self, context, layout, data, issue: model.LintIssue, icon, active_data, active_propname,
                   index):
         issue.draw(layout)
 
@@ -58,14 +58,14 @@ class BT_UL_Issues(bpy.types.UIList):
                                                           issues, 'description')
 
         for idx in range(len(flt_flags)):
-            issue: LintIssue = issues[idx]
+            issue: model.LintIssue = issues[idx]
             if (
                     (self.is_fixable and len(issue.fix_expr) == 0)
                     or (self.is_error and issue.severity_icon != 'ERROR')
             ):
                 flt_flags[idx] = 0
 
-        _sort = [(idx, (get_sort_value(issue), getattr(issue, 'description', '').lower()))
+        _sort = [(idx, (model.get_sort_value(issue), getattr(issue, 'description', '').lower()))
                  for idx, issue in enumerate(issues)]
         flt_neworder = helper_funcs.sort_items_helper(_sort, lambda e: e[1])
 

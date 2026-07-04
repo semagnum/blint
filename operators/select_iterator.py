@@ -15,8 +15,7 @@
 
 import bpy
 
-from ..icon_gen import bpy_data_enum
-from ..save_load import get_user_preferences
+from .. import icon_gen, save_load
 
 
 class BT_OT_SelectIterator(bpy.types.Operator):
@@ -26,7 +25,7 @@ class BT_OT_SelectIterator(bpy.types.Operator):
     bl_description = 'Selects a data collection from blend data types'
     bl_options = {'REGISTER', 'UNDO'}
 
-    bpy_data_types: bpy.props.EnumProperty(name='Blend Data Type', default='scenes', items=bpy_data_enum())
+    bpy_data_types: bpy.props.EnumProperty(name='Blend Data Type', default='scenes', items=icon_gen.bpy_data_enum())
     """List of Blend data types."""
 
     def invoke(self, context, event):
@@ -38,7 +37,7 @@ class BT_OT_SelectIterator(bpy.types.Operator):
             self.report({'ERROR'}, 'No blend data type selected')
             return {'CANCELLED'}
 
-        addon_preferences = get_user_preferences(context)
+        addon_preferences = save_load.get_user_preferences(context)
         lint_rules = addon_preferences.lint_rules
 
         rule_index = context.window_manager.lint_rule_active

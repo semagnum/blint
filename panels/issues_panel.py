@@ -15,16 +15,15 @@
 
 import bpy
 
-from ..save_load import reload_issues
-from ..operators import BT_OT_FixIssue, BT_OT_FixIssueAll
+from .. import save_load, operators
 
 class BT_MT_context_menu(bpy.types.Menu):
     bl_label = "BLint Issues"
 
     def draw(self, _context):
         layout = self.layout
-        layout.operator(BT_OT_FixIssue.bl_idname, text='Run Fix', icon='PLAY')
-        layout.operator(BT_OT_FixIssueAll.bl_idname, text='Run All Fixes')
+        layout.operator(operators.issue_fix.BT_OT_FixIssue.bl_idname, text='Run Fix', icon='PLAY')
+        layout.operator(operators.issue_fix.BT_OT_FixIssueAll.bl_idname, text='Run All Fixes')
 
 
 class BT_PT_Issues(bpy.types.Panel):
@@ -39,7 +38,7 @@ class BT_PT_Issues(bpy.types.Panel):
         layout = self.layout
         window_manager = context.window_manager
 
-        reload_issues(context)
+        save_load.reload_issues(context)
         row = layout.row()
         row.template_list('BT_UL_Issues', '',
                              window_manager, 'lint_issues',

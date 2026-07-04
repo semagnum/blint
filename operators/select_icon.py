@@ -15,8 +15,7 @@
 
 import bpy
 
-from ..icon_gen import get_icons, format_icon_name
-from ..save_load import get_user_preferences
+from .. import icon_gen, save_load
 
 
 class BT_OT_SelectIcon(bpy.types.Operator):
@@ -34,10 +33,10 @@ class BT_OT_SelectIcon(bpy.types.Operator):
     def description(cls, context, properties):
         """Uses icon name as part of tooltip."""
         return 'Select "{}" as the {}'.format(
-            format_icon_name(properties.selected_icon), format_icon_name(properties.attr_name))
+            icon_gen.format_icon_name(properties.selected_icon), icon_gen.format_icon_name(properties.attr_name))
 
     def execute(self, context):
-        addon_preferences = get_user_preferences(context)
+        addon_preferences = save_load.get_user_preferences(context)
         lint_rules = addon_preferences.lint_rules
 
         rule_index = context.window_manager.lint_rule_active
@@ -70,7 +69,7 @@ class BT_OT_IconSelection(bpy.types.Operator):
     def draw(self, context):
         layout = self.layout
 
-        addon_preferences = get_user_preferences(context)
+        addon_preferences = save_load.get_user_preferences(context)
         lint_rules = addon_preferences.lint_rules
 
         rule_index = context.window_manager.lint_rule_active
@@ -83,10 +82,10 @@ class BT_OT_IconSelection(bpy.types.Operator):
         curr_selected_icon = getattr(form_rule, self.attr_name)
 
         layout.prop(self, 'attr_filter', text='Search and press Enter')
-        layout.label(text='Selected icon: {}'.format(format_icon_name(curr_selected_icon)),
+        layout.label(text='Selected icon: {}'.format(icon_gen.format_icon_name(curr_selected_icon)),
                      icon=curr_selected_icon)
 
-        filtered_icons = get_icons()
+        filtered_icons = icon_gen.get_icons()
         if self.attr_filter:
             filtered_icons = [icon for icon in filtered_icons if self.attr_filter.lower() in icon.lower()]
 
